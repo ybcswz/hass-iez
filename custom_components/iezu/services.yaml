@@ -1,0 +1,31 @@
+sync_time:
+  name: Synchronise controller clock
+  description: >
+    Sends AFN 0x07 so the i-EZ controller adopts the Home Assistant host clock.
+    The controller needs a correct clock for its own timer/scene functions, so
+    run this after a power cycle.
+  fields:
+    host:
+      name: Controller
+      description: >
+        Controller MAC (12 hex digits) or IP address. Leave empty to sync every
+        configured controller.
+      example: "001122334455"
+      selector:
+        text:
+
+search_indoor:
+  name: Re-scan indoor units
+  description: >
+    Runs AFN 0x0E again and adopts the indoor unit list. New units create new
+    entities (the config entry is reloaded); removed units stay in Home
+    Assistant until their entity is deleted manually.
+  fields:
+    host:
+      name: Controller
+      description: >
+        Controller MAC (12 hex digits) or IP address. Leave empty to scan every
+        configured controller.
+      example: "001122334455"
+      selector:
+        text:

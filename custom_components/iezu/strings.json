@@ -1,0 +1,66 @@
+{
+  "title": "Hitachi / Hisense i-EZ",
+  "flows": {
+    "config": {
+      "step": {
+        "user": {
+          "title": "Add an i-EZ controller",
+          "description": "The integration talks to the controller directly in your LAN (UDP port 9002); no vendor cloud account is needed.",
+          "menu_options": {
+            "scan": "Scan the LAN for controllers",
+            "manual": "Enter IP and MAC address"
+          }
+        },
+        "scan": {
+          "title": "Controllers found in the LAN",
+          "description": "A broadcast was sent to port {port} (from local port {local}). Pick the controller you want to add, or resend the broadcast.",
+          "data": {
+            "host": "Controller",
+            "rescan": "Scan again"
+          }
+        },
+        "manual": {
+          "title": "Controller address",
+          "description": "Static IP is strongly recommended. The MAC is the 12 hex digit controller number shown in the i-EZ mobile app (Device / Controller info).",
+          "data": {
+            "host_ip": "IP address",
+            "host_mac": "MAC address (12 hex digits)"
+          }
+        },
+        "addresses": {
+          "title": "Indoor unit addresses",
+          "description": "The controller is reachable, but its indoor unit table could not be read ({error}). Enter the unit addresses separated by commas, e.g. 1, 2, 3-6 (range 0-255).",
+          "data": {
+            "indoor_addresses": "Indoor unit addresses"
+          }
+        }
+      },
+      "error": {
+        "no_hosts_found": "No i-EZ controller answered the broadcast. Check that the controller is in the same subnet/VLAN, that UDP port 9002 is reachable, and that local port 8795 is free on this Home Assistant host.",
+        "cannot_connect": "Could not log in to the controller. Verify the IP and the MAC address, and make sure the mobile app is not holding the only session.",
+        "invalid_mac": "The MAC address must be 12 hex characters (spaces, colons and dashes are ignored).",
+        "invalid_ip": "Not a valid IP address.",
+        "invalid_addresses": "Enter at least one address between 0 and 255, e.g. \"1, 2, 5-7\"."
+      },
+      "abort": {
+        "already_configured": "This controller is already configured (the IP address was updated if it changed)."
+      }
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "i-EZ options",
+          "description": "Status feedback from the controller is slow: the vendor client measured up to a minute after a command. Keep the poll interval moderate and give the post-command verification enough time.",
+          "data": {
+            "indoor_addresses": "Indoor unit addresses",
+            "poll_interval": "Status poll interval (seconds)",
+            "control_settle_delay": "Re-read state after a command (seconds)"
+          }
+        }
+      },
+      "error": {
+        "invalid_addresses": "Enter at least one address between 0 and 255, e.g. \"1, 2, 5-7\"."
+      }
+    }
+  }
+}

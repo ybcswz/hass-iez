@@ -1,0 +1,36 @@
+name: Tests
+
+# The protocol stack has no Home Assistant dependency, so these run on a bare
+# python - no HA checkout, no pip install.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    name: Protocol and stack tests (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Byte compile everything
+        run: |
+          python -m compileall -q custom_components/iezu scripts tests dev_bootstrap.py
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t . -v

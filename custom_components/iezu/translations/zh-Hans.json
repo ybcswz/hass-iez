@@ -1,0 +1,66 @@
+{
+  "title": "日立 / 海信 i-EZ 控制器",
+  "flows": {
+    "config": {
+      "step": {
+        "user": {
+          "title": "添加 i-EZ 控制器",
+          "description": "本集成通过局域网 UDP(9002 端口)直连控制器,不需要厂商云账号。",
+          "menu_options": {
+            "scan": "扫描局域网内的控制器",
+            "manual": "手动输入 IP 与 MAC 地址"
+          }
+        },
+        "scan": {
+          "title": "局域网中发现的控制器",
+          "description": "已向 {port} 端口发送广播(源端口 {local})。请选择要添加的控制器,或重新扫描。",
+          "data": {
+            "host": "控制器",
+            "rescan": "重新扫描"
+          }
+        },
+        "manual": {
+          "title": "控制器地址",
+          "description": "强烈建议给控制器配置固定 IP。MAC 为 i-EZ 手机 App 设备信息中显示的 12 位十六进制控制器编号。",
+          "data": {
+            "host_ip": "IP 地址",
+            "host_mac": "MAC 地址(12 位十六进制)"
+          }
+        },
+        "addresses": {
+          "title": "室内机地址",
+          "description": "控制器可以访问,但室内机地址表读取失败({error})。请输入以逗号分隔的室内机地址,例如 1, 2, 3-6(范围 0-255)。",
+          "data": {
+            "indoor_addresses": "室内机地址"
+          }
+        }
+      },
+      "error": {
+        "no_hosts_found": "没有控制器响应广播。请确认控制器与 Home Assistant 处于同一子网/VLAN,UDP 9002 端口可达,且本机 8795 端口未被占用。",
+        "cannot_connect": "无法登录控制器。请核对 IP 与 MAC 地址,并确认手机 App 没有独占该控制器的会话。",
+        "invalid_mac": "MAC 地址必须是 12 位十六进制字符(空格、冒号、短横线会被忽略)。",
+        "invalid_ip": "IP 地址格式不正确。",
+        "invalid_addresses": "请至少输入一个 0~255 范围内的地址,例如 \"1, 2, 5-7\"。"
+      },
+      "abort": {
+        "already_configured": "该控制器已配置(IP 变化时已自动更新)。"
+      }
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "i-EZ 选项",
+          "description": "控制器状态回读较慢:官方客户端实测下发指令后最长约 1 分钟才反映真实状态。请保持合理的轮询间隔,并给指令后的校验留出足够时间。",
+          "data": {
+            "indoor_addresses": "室内机地址",
+            "poll_interval": "状态轮询间隔(秒)",
+            "control_settle_delay": "指令后重新读取状态的延时(秒)"
+          }
+        }
+      },
+      "error": {
+        "invalid_addresses": "请至少输入一个 0~255 范围内的地址,例如 \"1, 2, 5-7\"。"
+      }
+    }
+  }
+}

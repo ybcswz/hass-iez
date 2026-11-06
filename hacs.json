@@ -1,0 +1,7 @@
+{
+  "name": "Hitachi / Hisense i-EZ",
+  "render_readme": false,
+  "zip_release": false,
+  "hide_default_branch": false,
+  "homeassistant": "2024.4.0"
+}

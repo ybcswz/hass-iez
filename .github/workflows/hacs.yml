@@ -1,0 +1,34 @@
+name: HACS
+
+# Validates the repository layout, hacs.json, manifest and translations the way
+# HACS itself does when somebody installs it.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    name: Validate with the HACS action
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the HACS action
+        uses: hacs/integration-action@v1
+        with:
+          repository: ${{ github.repository }}
+          category: integration
+          # The repository is currently private, so the action needs a token to
+          # read it. GITHUB_TOKEN works for the same account; switch to a fine
+          # grained PAT in the repository secrets if validation keeps failing
+          # with a 404 - or delete this step, it only lints the structure.
+          token: ${{ secrets.GITHUB_TOKEN }}
