@@ -23,12 +23,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run the HACS action
-        uses: hacs/integration-action@v1
+        uses: hacs/action@main
         with:
           repository: ${{ github.repository }}
           category: integration
-          # The repository is currently private, so the action needs a token to
-          # read it. GITHUB_TOKEN works for the same account; switch to a fine
-          # grained PAT in the repository secrets if validation keeps failing
-          # with a 404 - or delete this step, it only lints the structure.
-          token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
